@@ -1,0 +1,111 @@
+/* 슈퍼 마리오 테마 CSS */
+
+/* 1. 픽셀 폰트 (웹 폰트 가져오기) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* 하늘색 배경 (마리오 배경) */
+    background-color: #5C94FC; 
+    /* 전체 폰트를 픽셀 폰트로 설정 */
+    font-family: 'Press Start 2P', cursive; 
+    color: white;
+    text-shadow: 2px 2px 0 #000; /* 글씨에 검은색 테두리 효과 */
+}
+
+#game-container {
+    text-align: center;
+    /* 노란색 블록 느낌의 배경 */
+    background: #F8D870; 
+    padding: 30px;
+    border-radius: 20px;
+    /* 거친 질감의 테두리 */
+    border: 8px solid #000; 
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
+    width: 550px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #FF1000; /* 마리오 빨간색 */
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+    -webkit-text-stroke: 1.5px black; /* 글씨 테두리 (크롬) */
+}
+
+#info-panel {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #000; /* 정보는 검은색으로 */
+    text-shadow: none; /* 정보엔 테두리 제외 */
+}
+
+#play-area {
+    width: 500px;
+    height: 400px;
+    /* 파란색 하늘 배경 */
+    background-color: #6B8CFF; 
+    border: 6px solid #000;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    cursor: url('https://cur.cursors-4u.net/games/gam-4/gam384.cur'), auto; /* 마리오 손 모양 커서 (옵션) */
+    /* 간단한 땅 그래픽 효과 (CSS 그라디언트 사용) */
+    background-image: linear-gradient(0deg, #88540B 10%, #E79B51 10%, #E79B51 20%, transparent 20%);
+    background-size: 100% 50px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+
+/* 타겟 이모티콘 스타일 */
+.target {
+    position: absolute;
+    font-size: 45px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.05s ease-out; /* 클릭 시 더 빠른 반응 */
+    z-index: 10;
+}
+
+.target:active {
+    transform: scale(1.1); /* 클릭 시 살짝 커짐 (슈퍼 버섯 효과) */
+}
+
+#start-btn {
+    margin-top: 25px;
+    padding: 15px 35px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem;
+    /* 녹색 파이프 색상 */
+    background-color: #00A800; 
+    color: white;
+    border: 4px solid #000;
+    border-radius: 10px;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #000;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+    transition: all 0.1s;
+}
+
+#start-btn:hover {
+    background-color: #008800;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 rgba(0,0,0,0.2);
+}
+
+#start-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+#start-btn:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+}
